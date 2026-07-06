@@ -106,7 +106,40 @@ export default function UserForm({
             Zip Code
           </label>
           <input
-            {...register("zipcode", { required: "Zip code is required" })}
+            {...register("zipcode", {
+              required: "Zip code is required",
+              pattern: {
+                value: /^[0-9]+$/,
+                message: "Zip code must be numbers only",
+              },
+            })}
+            inputMode="numeric"
+            pattern="[0-9]*"
+            onKeyDown={(e) => {
+              if (
+                e.ctrlKey ||
+                e.metaKey ||
+                [
+                  "Backspace",
+                  "ArrowLeft",
+                  "ArrowRight",
+                  "Tab",
+                  "Delete",
+                  "Enter",
+                ].includes(e.key)
+              ) {
+                return;
+              }
+              if (!/^\d$/.test(e.key)) {
+                e.preventDefault();
+              }
+            }}
+            onPaste={(e) => {
+              const text = e.clipboardData.getData("text");
+              if (!/^\d*$/.test(text)) {
+                e.preventDefault();
+              }
+            }}
             className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             placeholder="37130"
           />

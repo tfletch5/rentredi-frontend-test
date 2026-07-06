@@ -19,13 +19,13 @@ function App() {
     <div className="min-h-screen bg-gray-50">
       {showConfetti && (
         <ReactConfetti
-          recycle={false}
+          recycle={true}
           numberOfPieces={300}
           style={{ position: "fixed", top: 0, left: 0, zIndex: 9999 }}
         />
       )}
 
-      <ToastContainer position="bottom-right" autoClose={3000} />
+      <ToastContainer position="top-right" autoClose={3000} />
 
       <header className="bg-white border-b border-gray-200 px-6 py-4 shadow-sm">
         <h1 className="text-xl font-bold text-indigo-600 tracking-tight">
